@@ -1,15 +1,14 @@
 %global module pyasn1
-%global modules_version 0.1.5
+%global modules_version 0.3.0
 
 Name:           python-pyasn1
-Version:        0.3.7
-Release:        6%{?dist}
+Version:        0.5.1
+Release:        3%{?dist}
 Summary:        ASN.1 tools for Python
-License:        BSD
-Group:          System Environment/Libraries
-Source0:        https://github.com/etingof/pyasn1/archive/v%{version}.tar.gz
-Source1:        https://github.com/etingof/pyasn1-modules/archive/v%{modules_version}.tar.gz
-URL:            http://pyasn1.sourceforge.net/
+License:        BSD-2-Clause
+Source0:        https://github.com/pyasn1/pyasn1/archive/v%{version}.tar.gz
+Source1:        https://github.com/pyasn1/pyasn1-modules/archive/v%{modules_version}.tar.gz
+URL:            https://github.com/pyasn1/pyasn1
 BuildArch:      noarch
 
 %description
@@ -28,7 +27,7 @@ language.
 
 %package -n python3-pyasn1-modules
 Summary:    Modules for pyasn1
-Requires:   python3-pyasn1 >= %{version}-%{release}
+Requires:   python3-pyasn1 >= 0.4.7, python3-pyasn1 < 0.6.0
 %{?python_provide:%python_provide python3-modules}
 
 %description -n python3-pyasn1-modules
@@ -36,6 +35,7 @@ ASN.1 types modules for python3-pyasn1.
 
 %package doc
 Summary:        Documentation for pyasn1
+BuildRequires:  make
 BuildRequires:  python3-sphinx
 
 %description doc
@@ -53,7 +53,7 @@ pushd ../pyasn1-modules-%{modules_version}
 %py3_build
 popd
 
-pushd doc
+pushd docs
 PYTHONPATH=%{buildroot}%{python3_sitelib} make SPHINXBUILD=sphinx-build-3 html
 popd
 
@@ -82,13 +82,107 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} setup.py test
 
 %files doc
 %license LICENSE.rst
-%doc doc/build/html/*
+%doc docs/build/html/*
 
 %changelog
-* Mon Jul 09 2018 Petr Viktorin <pviktori@redhat.com> - 0.3.7-6
-- Remove the python2 subpackage
+* Fri Jan 26 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.1-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
 
-* Sun Jun 17 2018 Miro Hrončok <mhroncok@redhat.com> - 0.3.7-5
+* Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Mon Nov 27 2023 Simon Pichugin <spichugi@redhat.com> - 0.5.1-1
+- Update to 0.5.1
+- Update modules to 0.3.0
+
+* Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-16
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
+
+* Tue Jun 27 2023 Stephen Gallagher <sgallagh@redhat.com> - 0.4.8-15
+- Rebuild for Python 3.12
+
+* Wed Jun 14 2023 Python Maint <python-maint@redhat.com> - 0.4.8-14
+- Rebuilt for Python 3.12
+
+* Thu Feb 23 2023 Rob Crittenden <rcritten@redhat.com> - 0.4.8-13
+- migrated to SPDX license
+- correct bad date in changelog
+
+* Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-12
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
+
+* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-11
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
+* Mon Jun 13 2022 Python Maint <python-maint@redhat.com> - 0.4.8-10
+- Rebuilt for Python 3.11
+
+* Mon Mar  1 2021 Rob Crittenden <rcritten@redhat.com> - 0.4.8-9
+- Set URL to https://github.com/etingof/pyasn1 in the spec file (#2059715)
+
+* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-8
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
+* Tue Jul 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-7
+- Second attempt - Rebuilt for
+  https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Wed Jul 07 2021 Rob Crittenden <rcritten@redhat.com> - 0.4.8-6
+- Follow upstream requirements.txt for modules -> pyasn1 (#1979875)
+
+* Thu Jun 03 2021 Python Maint <python-maint@redhat.com> - 0.4.8-5
+- Rebuilt for Python 3.10
+
+* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
+
+* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
+
+* Sat May 23 2020 Miro Hrončok <mhroncok@redhat.com> - 0.4.8-2
+- Rebuilt for Python 3.9
+
+* Thu Jan 30 2020 Rob Crittenden <rcritten@redhat.com> - 0.4.8-1
+- Update to 0.4.8 (#1747820)
+- Update modules to 0.2.8
+
+* Thu Jan 30 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.6-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
+
+* Wed Oct 23 2019 Rob Crittenden <rcritten@redhat.com> - 0.4.6-3
+- Remove python2 subpackages (#1764573)
+
+* Thu Oct 03 2019 Miro Hrončok <mhroncok@redhat.com> - 0.4.6-2
+- Rebuilt for Python 3.8.0rc1 (#1748018)
+
+* Fri Aug 30 2019 Rob Crittenden <rcritten@redhat.com> - 0.4.6-1
+- Update to 0.4.6 (#1742424)
+- Update modules to 0.2.6
+
+* Fri Aug 16 2019 Miro Hrončok <mhroncok@redhat.com> - 0.4.4-6
+- Rebuilt for Python 3.8
+
+* Fri Jul 26 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.4-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
+
+* Sat Feb 02 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.4-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
+
+* Tue Oct 16 2018 Rob Crittenden <rcritten@redhat.com> - 0.4.4-3
+- Restore python2 subpackages
+
+* Mon Oct 15 2018 Rob Crittenden <rcritten@redhat.com> - 0.4.4-2
+- Add back accidentally removed buildrequires
+
+* Mon Oct 15 2018 Rob Crittenden <rcritten@redhat.com> - 0.4.4-1
+- Update to 0.4.4 (#1582010)
+- Update modules to 0.2.2
+- Drop python 2 subpackages
+
+* Sat Jul 14 2018 Fedora Release Engineering <releng@fedoraproject.org>
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
+
+* Tue Jun 19 2018 Miro Hrončok <mhroncok@redhat.com> - 0.3.7-5
 - Use Python 3 Sphinx if with Python 3
 - Cleanup
 
